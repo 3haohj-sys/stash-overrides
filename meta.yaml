@@ -1,0 +1,33 @@
+name: Meta 全家桶
+desc: Facebook/Instagram/Threads/WhatsApp/Messenger 统一走 Meta 策略组，AI 除外
+proxy-groups:
+  - name: Meta
+    type: select
+    proxies:
+      - "🇨🇳 台湾节点"
+      - "🇭🇰 香港节点"
+      - "🇯🇵 日本节点"
+      - "🇸🇬 狮城节点"
+      - "🇺🇲 美国节点"
+      - "节点选择"
+      - DIRECT
+rules:
+  - DOMAIN-SUFFIX,facebook.com,Meta
+  - DOMAIN-SUFFIX,facebook.net,Meta
+  - DOMAIN-SUFFIX,fb.com,Meta
+  - DOMAIN-SUFFIX,fbcdn.net,Meta
+  - DOMAIN-SUFFIX,fbsbx.com,Meta
+  - DOMAIN-SUFFIX,facebookmail.com,Meta
+  - DOMAIN-KEYWORD,facebook,Meta
+  - DOMAIN-SUFFIX,instagram.com,Meta
+  - DOMAIN-SUFFIX,cdninstagram.com,Meta
+  - DOMAIN-KEYWORD,instagram,Meta
+  - DOMAIN-SUFFIX,threads.net,Meta
+  - DOMAIN-SUFFIX,threads.com,Meta
+  - DOMAIN-SUFFIX,whatsapp.com,Meta
+  - DOMAIN-SUFFIX,whatsapp.net,Meta
+  - DOMAIN-SUFFIX,wa.me,Meta
+  - DOMAIN-SUFFIX,messenger.com,Meta
+  - DOMAIN-SUFFIX,meta.com,Meta
+  - DOMAIN-SUFFIX,oculus.com,Meta
+  - DOMAIN-SUFFIX,workplace.com,Meta
