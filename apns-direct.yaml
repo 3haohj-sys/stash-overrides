@@ -1,0 +1,5 @@
+name: APNs直连
+desc: Apple 推送直连，修复 TG 等通知延迟/丢失
+rules:
+  - DOMAIN-SUFFIX,push.apple.com,DIRECT
+  - DOMAIN,courier.push.apple.com,DIRECT
