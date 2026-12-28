@@ -1,0 +1,11 @@
+name: Apple地图直连
+desc: Apple 地图/定位/高德数据源直连，避免 VPN 绕行导致地图卡顿
+rules:
+  - DOMAIN-SUFFIX,ls.apple.com,DIRECT
+  - DOMAIN,gs-loc.apple.com,DIRECT
+  - DOMAIN,gs-loc-cn.apple.com,DIRECT
+  - DOMAIN,maps.apple.com,DIRECT
+  - DOMAIN-SUFFIX,apple-mapkit.com,DIRECT
+  - DOMAIN,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,is.autonavi.com,DIRECT
+  - DOMAIN-SUFFIX,autonavi.com,DIRECT
