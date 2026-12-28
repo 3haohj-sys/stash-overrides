@@ -1,0 +1,15 @@
+name: APNs代理
+desc: Apple 推送走代理，修复 TG 等海外应用通知收不到（Stash 官方 FAQ）
+rules:
+  - DOMAIN-SUFFIX,push.apple.com,节点选择
+  - DOMAIN-SUFFIX,akadns.net,节点选择
+  - DOMAIN-KEYWORD,apple.com.edgekey.net,节点选择
+  - IP-CIDR,17.249.0.0/16,节点选择,no-resolve
+  - IP-CIDR,17.252.0.0/16,节点选择,no-resolve
+  - IP-CIDR,17.57.144.0/22,节点选择,no-resolve
+  - IP-CIDR,17.188.128.0/18,节点选择,no-resolve
+  - IP-CIDR,17.188.20.0/23,节点选择,no-resolve
+  - IP-CIDR6,2620:149:a44::/48,节点选择,no-resolve
+  - IP-CIDR6,2403:300:a42::/48,节点选择,no-resolve
+  - IP-CIDR6,2403:300:a51::/48,节点选择,no-resolve
+  - IP-CIDR6,2a01:b740:a42::/48,节点选择,no-resolve
