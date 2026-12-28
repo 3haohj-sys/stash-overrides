@@ -1,0 +1,20 @@
+#!name=iRingo: WeatherKit
+#!desc=解锁天气全功能，替换与补全天气、预警、降水和空气质量数据。由 Stash 覆写转换。
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppleWeather.png
+#!homepage=https://boxjs.com/#/app/iRingo.WeatherKit
+
+[Rule]
+DOMAIN,weather-analytics-events.apple.com,REJECT
+DOMAIN-SUFFIX,tthr.apple.com,REJECT
+DOMAIN,tether.edge.apple,REJECT
+
+[Script]
+http-response ^https?://weatherkit\.apple\.com/api/v1/availability/ script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iringo-weatherkit-response.js, requires-body=true, timeout=10, tag=iRingo-WeatherKit-availability, argument=Storage=Argument&LogLevel=WARN&DataSets=airQuality,currentWeather,forecastDaily,forecastHourly,forecastNextHour,weatherAlerts&Weather.Provider=ColorfulClouds&WeatherAlerts.Provider=QWeatherWeb&NextHour.Provider=ColorfulClouds&AirQuality.Current.Pollutants.Provider=ColorfulClouds&AirQuality.Calculate.Algorithm=EU_EAQI&API.ColorfulClouds.Token=&API.QWeather.Host=devapi.qweather.com&API.QWeather.Token=&API.WAQI.Token=
+http-request ^https?://weatherkit\.apple\.com/api/v1/airQualityScale/ script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iringo-weatherkit-request.js, timeout=15, tag=iRingo-WeatherKit-airQualityScale, argument=Storage=Argument&LogLevel=WARN&DataSets=airQuality,currentWeather,forecastDaily,forecastHourly,forecastNextHour,weatherAlerts&Weather.Provider=ColorfulClouds&WeatherAlerts.Provider=QWeatherWeb&NextHour.Provider=ColorfulClouds&AirQuality.Current.Pollutants.Provider=ColorfulClouds&AirQuality.Calculate.Algorithm=EU_EAQI&API.ColorfulClouds.Token=&API.QWeather.Host=devapi.qweather.com&API.QWeather.Token=&API.WAQI.Token=
+http-request ^https?://weatherkit\.apple\.com/api/v1/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$) script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iringo-weatherkit-request.js, timeout=15, tag=iRingo-WeatherKit-alerts1, argument=Storage=Argument&LogLevel=WARN&DataSets=airQuality,currentWeather,forecastDaily,forecastHourly,forecastNextHour,weatherAlerts&Weather.Provider=ColorfulClouds&WeatherAlerts.Provider=QWeatherWeb&NextHour.Provider=ColorfulClouds&AirQuality.Current.Pollutants.Provider=ColorfulClouds&AirQuality.Calculate.Algorithm=EU_EAQI&API.ColorfulClouds.Token=&API.QWeather.Host=devapi.qweather.com&API.QWeather.Token=&API.WAQI.Token=
+http-request ^https?://weatherkit\.apple\.com/api/v1/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$) script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iringo-weatherkit-request.js, timeout=15, tag=iRingo-WeatherKit-alerts2, argument=Storage=Argument&LogLevel=WARN&DataSets=airQuality,currentWeather,forecastDaily,forecastHourly,forecastNextHour,weatherAlerts&Weather.Provider=ColorfulClouds&WeatherAlerts.Provider=QWeatherWeb&NextHour.Provider=ColorfulClouds&AirQuality.Current.Pollutants.Provider=ColorfulClouds&AirQuality.Calculate.Algorithm=EU_EAQI&API.ColorfulClouds.Token=&API.QWeather.Host=devapi.qweather.com&API.QWeather.Token=&API.WAQI.Token=
+http-response ^https?://weatherkit\.apple\.com/api/v2/weather/ script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iringo-weatherkit-response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=iRingo-WeatherKit-weather, argument=Storage=Argument&LogLevel=WARN&DataSets=airQuality,currentWeather,forecastDaily,forecastHourly,forecastNextHour,weatherAlerts&Weather.Provider=ColorfulClouds&WeatherAlerts.Provider=QWeatherWeb&NextHour.Provider=ColorfulClouds&AirQuality.Current.Pollutants.Provider=ColorfulClouds&AirQuality.Calculate.Algorithm=EU_EAQI&API.ColorfulClouds.Token=&API.QWeather.Host=devapi.qweather.com&API.QWeather.Token=&API.WAQI.Token=
+
+[MITM]
+hostname = weatherkit.apple.com
